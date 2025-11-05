@@ -7,7 +7,7 @@ import ReservePage from './pages/ReservePage'
 import ContactPage from "./pages/ContactPage"
 
 import LoginPage from './pages/LoginPage'
-import Register from './componets/Register'
+import Register from './components/Register'
 
 import PrivateRoute from './PrivateRoute'
 import PublicRoute from './PublicRoute'

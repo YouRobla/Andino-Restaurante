@@ -1,12 +1,15 @@
-import Header from "./componets/header"
+
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 const Layout = ({ children }) => {
   return (
-    <>
-      <Header></Header>
-      <main>{children}</main>
-    </>
-  )
-}
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      <main className="flex-grow">{children}</main>
+      <Footer />
+    </div>
+  );
+};
 
-export default Layout
+export default Layout;

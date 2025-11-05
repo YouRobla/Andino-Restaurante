@@ -1,9 +1,11 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "./../AuthContext"; // importa el context que te pasé
+
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
 import Swal from 'sweetalert2';
+
 const Login = () => {
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState(null);
   const { login, loading } = useAuth();
   const navigate = useNavigate();
@@ -16,28 +18,17 @@ const Login = () => {
     setError(null);
 
     try {
-      // Usando el mock de login del contexto
       await login(form.email, form.password);
-      navigate("/dashboard"); // Redirige a dashboard u otra página segura
-
-      /* 
-      // Cuando tengas backend, descomenta esta petición y comenta la línea anterior
-      const res = await fetch("http://localhost:8000/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+      Swal.fire({
+        icon: 'success',
+        title: '¡Bienvenido!',
+        text: 'Has iniciado sesión correctamente.',
+        timer: 2000,
+        showConfirmButton: false
       });
-
-      const data = await res.json();
-
-      if (!res.ok) throw data;
-
-      localStorage.setItem("token", data.access_token);
-      navigate("/dashboard");
-      */
-
+      navigate('/');
     } catch (err) {
-      setError(err.message || "Error al iniciar sesión");
+      setError(err.message || 'Error al iniciar sesión');
     }
   };
 
@@ -52,7 +43,7 @@ const Login = () => {
         </h2>
 
         {error && (
-          <div className="bg-yellow-100/10 text-yellow-500 text-sm rounded px-4 py-2 mb-4 text-center border border-yellow-300/20">
+          <div className="bg-red-100/10 text-red-500 text-sm rounded px-4 py-2 mb-4 text-center border border-red-300/20">
             {error}
           </div>
         )}
@@ -84,12 +75,11 @@ const Login = () => {
           className="w-full bg-yellow-400 text-emerald-950 py-2 rounded-md font-semibold hover:bg-yellow-300 transition"
           disabled={loading}
         >
-          {loading ? "Cargando..." : "Ingresar"}
+          {loading ? 'Cargando...' : 'Ingresar'}
         </button>
 
-        {/* Enlace a Registro */}
         <p className="text-yellow-200 text-sm mt-6 text-center">
-          ¿No tienes una cuenta?{" "}
+          ¿No tienes una cuenta?{' '}
           <Link
             to="/register"
             className="text-yellow-400 underline hover:text-yellow-300 transition"
